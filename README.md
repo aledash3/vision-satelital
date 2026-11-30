@@ -44,9 +44,9 @@ El notebook selecciona los JPEG en RGB de origen. `data/` se prepara dentro de c
 | Orden | Integrante | Sección | Entrega en el notebook | Estado |
 | ---: | --- | --- | --- | --- |
 | 1 | [David Cruz (@aledash3)](https://github.com/aledash3) | Datos y escala de grises | Inicializar el repositorio, filtrar RGB y comparar la conversión a grises. | Base incluida |
-| 2 | [Andres Castro (@andyscar0309-sketch)](https://github.com/andyscar0309-sketch) | Ajuste de contraste | Comparar transformaciones de clase con histogramas y justificar la selección de imágenes. | Pendiente |
-| 3 | [Elvis Garcia (@P1RULA1S)](https://github.com/P1RULA1S) | Ecualización global | Implementar la tabla de consulta y compararla con OpenCV por clase. | Pendiente |
-| 4 | [Jose Guallasamin (@Joscart)](https://github.com/Joscart) | CLAHE | Comparar configuraciones y sus resultados frente a la ecualización global. | Pendiente |
+| 2 | [Andres Castro (@andyscar0309-sketch)](https://github.com/andyscar0309-sketch) | Ajuste de contraste | Comparar transformaciones de clase con histogramas y justificar la selección de imágenes. | Realizado |
+| 3 | [Elvis Garcia (@P1RULA1S)](https://github.com/P1RULA1S) | Ecualización global | Implementar la tabla de consulta y compararla con OpenCV por clase. | Realizado |
+| 4 | [Jose Guallasamin (@Joscart)](https://github.com/Joscart) | CLAHE | Comparar configuraciones y sus resultados frente a la ecualización global. | Realizado |
 | 5 | [Andre Michelena (@Andrexzx)](https://github.com/Andrexzx) | Binarización e integración | Comparar el umbral manual con Otsu, reunir las conclusiones y ejecutar el notebook final. | Pendiente |
 
 ## Flujo de trabajo
