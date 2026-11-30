@@ -47,7 +47,7 @@ El notebook selecciona los JPEG en RGB de origen. `data/` se prepara dentro de c
 | 2 | [Andres Castro (@andyscar0309-sketch)](https://github.com/andyscar0309-sketch) | Ajuste de contraste | Comparar transformaciones de clase con histogramas y justificar la selección de imágenes. | Realizado |
 | 3 | [Elvis Garcia (@P1RULA1S)](https://github.com/P1RULA1S) | Ecualización global | Implementar la tabla de consulta y compararla con OpenCV por clase. | Realizado |
 | 4 | [Jose Guallasamin (@Joscart)](https://github.com/Joscart) | CLAHE | Comparar configuraciones y sus resultados frente a la ecualización global. | Realizado |
-| 5 | [Andre Michelena (@Andrexzx)](https://github.com/Andrexzx) | Binarización e integración | Comparar el umbral manual con Otsu, reunir las conclusiones y ejecutar el notebook final. | Pendiente |
+| 5 | [Andre Michelena (@Andrexzx)](https://github.com/Andrexzx) | Binarización e integración | Comparar el umbral manual con Otsu, reunir las conclusiones y ejecutar el notebook final. | Realizado |
 
 ## Flujo de trabajo
 
