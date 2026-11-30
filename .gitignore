@@ -1,0 +1,5 @@
+/data/
+/satellite-image-classification.zip
+/.venv/
+.ipynb_checkpoints/
+__pycache__/
