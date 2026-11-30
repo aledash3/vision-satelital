@@ -14,11 +14,10 @@ vision-satelital/
 ├── ProyectoVisionComputador.ipynb
 ├── README.md
 ├── notebooks/
-│   ├── 01_datos_y_grises.ipynb
-│   ├── 02_contraste.ipynb
-│   ├── 03_ecualizacion_global.ipynb
-│   ├── 04_clahe.ipynb
-│   └── 05_binarizacion.ipynb
+│   ├── contraste.ipynb
+│   ├── ecualizacion_global.ipynb
+│   ├── clahe.ipynb
+│   └── binarizacion.ipynb
 └── presentacion/
     ├── ProyectoVisionComputador.pptx
     └── ProyectoVisionComputador.pdf
