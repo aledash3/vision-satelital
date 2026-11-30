@@ -1,6 +1,6 @@
 # 🛰️ Visión satelital
 
-[![Abrir el notebook base en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aledash3/vision-satelital/blob/main/ProyectoVisionComputador.ipynb)
+[![Abrir el notebook en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aledash3/vision-satelital/blob/main/ProyectoVisionComputador.ipynb)
 
 ## 📌 Descripción general
 
@@ -10,8 +10,7 @@ El trabajo cubre cuatro retos: conversión a escala de grises, ajuste de contras
 
 ## 📄 Entregables
 
-- [Notebook base con la preparación de datos y el reto de escala de grises](ProyectoVisionComputador.ipynb)
-- [Notebooks con los demás retos y CLAHE](notebooks/)
+- [Notebook integrado con código, resultados y conclusiones](ProyectoVisionComputador.ipynb)
 - [Presentación en PDF](presentacion/VisionSatelital-Presentacion.pdf)
 - [Presentación editable en PowerPoint](presentacion/VisionSatelital-Presentacion.pptx)
 
@@ -32,6 +31,8 @@ vision-satelital/
     └── VisionSatelital-Presentacion.pptx
 ```
 
+La carpeta [notebooks/](notebooks/) reúne los aportes individuales que se incorporaron al notebook integrado.
+
 ## 📊 Dataset utilizado
 
 Se analizaron **4.131 imágenes JPEG en RGB de origen**. La ficha describe una colección de imágenes de sensores y capturas de Google Maps. Se excluyeron los 1.500 JPEG de la clase `cloudy` porque están en CMYK. [Satellite Image Classification en Kaggle](https://www.kaggle.com/datasets/mahmoudreda55/satellite-image-classification)
@@ -45,9 +46,9 @@ Se analizaron **4.131 imágenes JPEG en RGB de origen**. La ficha describe una c
 
 ## 🧪 Metodología y resultados
 
-Los resultados de la tabla corresponden a la ejecución de referencia que se resume en la presentación.
+Los resultados de la tabla se obtuvieron al ejecutar el [notebook integrado](ProyectoVisionComputador.ipynb) con las 4.131 imágenes RGB.
 
-| Parte | Método | Resultado de referencia |
+| Parte | Método | Resultado |
 | --- | --- | --- |
 | Escala de grises | Conversión ponderada con NumPy y comparación con OpenCV. | La diferencia máxima fue de un nivel de gris por píxel. |
 | Ajuste de contraste | Ampliación lineal, estiramiento por tramos, transformación cuadrática y raíz cuadrada. Comparación de histogramas en 30 casos. | La ampliación lineal aumentó la dispersión y resaltó franjas en un ejemplo de desierto. |
@@ -57,7 +58,7 @@ Los resultados de la tabla corresponden a la ejecución de referencia que se res
 
 ## 🚀 Ejecutar en Google Colab
 
-1. Abre el notebook base con el botón **Abrir en Colab**. Para abrir otro notebook, selecciónalo en la pestaña **GitHub** de Colab o descarga el archivo `.ipynb` y ábrelo desde **Subir**.
+1. Abre el notebook integrado con el botón **Abrir en Colab**. También puedes descargar el archivo `.ipynb` y abrirlo desde **Subir** en Colab.
 2. Descarga el ZIP de Kaggle y súbelo a `/content/` desde el panel **Archivos** de Colab.
 3. Ejecuta esta línea en una celda para extraer la carpeta `data/`. Si el nombre del ZIP es distinto, ajusta la ruta.
 
