@@ -1,26 +1,24 @@
-# 🛰️ Visión satelital
+# Visión satelital
 
-[![Abrir el notebook en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aledash3/vision-satelital/blob/main/ProyectoVisionComputador.ipynb)
+Proyecto del primer parcial de Visión por Computador. Compara técnicas de conversión a escala de grises, ajuste de contraste, ecualización y binarización sobre 4.131 fotografías satelitales JPEG en RGB.
 
-## 📌 Descripción general
+[![Abrir el notebook en Google Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aledash3/vision-satelital/blob/main/ProyectoVisionComputador.ipynb)
 
-Proyecto del primer parcial de **Visión por Computador**. El objetivo es evaluar cómo distintas operaciones sobre los niveles de gris modifican el brillo, el contraste y los contornos de imágenes satelitales RGB.
+## Entregables
 
-El trabajo cubre cuatro retos: conversión a escala de grises, ajuste de contraste, ecualización y binarización. Incluye una comparación adicional de la ecualización global con **CLAHE**.
+| Archivo | Contenido |
+| --- | --- |
+| [Notebook integrado](ProyectoVisionComputador.ipynb) | Código, resultados guardados, figuras y conclusiones de los cuatro retos y del análisis opcional con CLAHE. |
+| [Presentación en PDF](presentacion/VisionSatelital-Presentacion.pdf) | Diapositivas de la exposición, con la metodología, los resultados y las referencias. |
+| [Presentación en PowerPoint](presentacion/VisionSatelital-Presentacion.pptx) | Diapositivas editables y notas del expositor. |
 
-## 📄 Entregables
-
-- [Notebook integrado con código, resultados y conclusiones](ProyectoVisionComputador.ipynb)
-- [Presentación en PDF](presentacion/VisionSatelital-Presentacion.pdf)
-- [Presentación editable en PowerPoint](presentacion/VisionSatelital-Presentacion.pptx)
-
-## 📂 Estructura del repositorio
+## Estructura del repositorio
 
 ```text
 vision-satelital/
-├── .gitignore
 ├── ProyectoVisionComputador.ipynb
 ├── README.md
+├── .gitignore
 ├── notebooks/
 │   ├── contraste.ipynb
 │   ├── ecualizacion_global.ipynb
@@ -31,57 +29,53 @@ vision-satelital/
     └── VisionSatelital-Presentacion.pptx
 ```
 
-La carpeta [notebooks/](notebooks/) reúne los aportes individuales que se incorporaron al notebook integrado.
+- **Raíz.** El notebook integrado es el punto de entrada para reproducir el análisis completo.
+- **`notebooks/`.** Aportes individuales que se usaron en la integración. Cada archivo documenta el trabajo de su autor.
+- **`presentacion/`.** Versiones PDF y editable de las diapositivas.
+- **`data/`.** Carpeta local que se crea al extraer el ZIP. El dataset y el ZIP están excluidos de Git.
 
-## 📊 Dataset utilizado
+## Dataset
 
-Se analizaron **4.131 imágenes JPEG en RGB de origen**. La ficha describe una colección de imágenes de sensores y capturas de Google Maps. Se excluyeron los 1.500 JPEG de la clase `cloudy` porque están en CMYK. [Satellite Image Classification en Kaggle](https://www.kaggle.com/datasets/mahmoudreda55/satellite-image-classification)
+Se utilizó la colección *Satellite Image Classification*. Su ficha describe imágenes de sensores y capturas de Google Maps. El análisis conserva los JPEG en RGB de origen y excluye las 1.500 imágenes CMYK de la clase `cloudy`. [Ficha del dataset en Kaggle](https://www.kaggle.com/datasets/mahmoudreda55/satellite-image-classification)
 
-| Clase | Imágenes | Dimensiones originales |
+| Clase | Archivos RGB | Dimensiones originales |
 | --- | ---: | ---: |
 | Desierto (`desert`) | 1.131 | 256 × 256 px |
 | Vegetación (`green_area`) | 1.500 | 64 × 64 px |
 | Agua (`water`) | 1.500 | 64 × 64 px |
 | **Total** | **4.131** | |
 
-## 🧪 Metodología y resultados
+## Reproducir en Google Colab
 
-Los resultados de la tabla se obtuvieron al ejecutar el [notebook integrado](ProyectoVisionComputador.ipynb) con las 4.131 imágenes RGB.
-
-| Parte | Método | Resultado |
-| --- | --- | --- |
-| Escala de grises | Conversión ponderada con NumPy y comparación con OpenCV. | La diferencia máxima fue de un nivel de gris por píxel. |
-| Ajuste de contraste | Ampliación lineal, estiramiento por tramos, transformación cuadrática y raíz cuadrada. Comparación de histogramas en 30 casos. | La ampliación lineal aumentó la dispersión y resaltó franjas en un ejemplo de desierto. |
-| Ecualización global | Tabla de consulta calculada con el histograma acumulado y comparación con OpenCV. | Las dos implementaciones produjeron valores de dispersión similares por clase. |
-| CLAHE | Cuatro configuraciones del límite de contraste y la cuadrícula. | La configuración de referencia produjo un aumento de dispersión más moderado que la ecualización global. |
-| Binarización | Umbral manual basado en el histograma, umbral inverso y Otsu. | La coincidencia media entre las máscaras manual y de Otsu estuvo entre 56,1 % y 62,8 %, según la clase. |
-
-## 🚀 Ejecutar en Google Colab
-
-1. Abre el notebook integrado con el botón **Abrir en Colab**. También puedes descargar el archivo `.ipynb` y abrirlo desde **Subir** en Colab.
-2. Descarga el ZIP de Kaggle y súbelo a `/content/` desde el panel **Archivos** de Colab.
-3. Ejecuta esta línea en una celda para extraer la carpeta `data/`. Si el nombre del ZIP es distinto, ajusta la ruta.
+1. Abre el notebook con el botón de Colab. Si el repositorio es privado, inicia sesión en GitHub con una cuenta que tenga acceso. También puedes descargar el `.ipynb` desde GitHub y abrirlo mediante **Subir** en Colab.
+2. Descarga el ZIP original de Kaggle y súbelo a `/content/` desde el panel **Archivos** de Colab.
+3. Ejecuta este comando en una celda temporal. Si Colab cambió el nombre del archivo, sustituye el nombre en el comando.
 
    ```python
    !unzip -oq /content/satellite-image-classification.zip -d /content
    ```
 
-4. Ejecuta las celdas del notebook en orden. Si inicias otra sesión de Colab, vuelve a cargar y extraer el dataset. La carpeta `data/` está excluida de Git.
+4. Ejecuta las celdas del notebook de arriba abajo. La primera celda valida el inventario RGB. Si extraes el ZIP en otra ubicación, ajusta `RUTA_DATASET` para que apunte a la carpeta `data/`.
 
-## 🔬 Conclusiones
+El notebook utiliza NumPy, OpenCV, Pillow y Matplotlib. La validación local se realizó con Python 3.12 y OpenCV 4.12. Los tiempos de cómputo varían según el entorno de ejecución.
 
-- La ampliación lineal hizo más visibles algunas franjas del terreno y acentuó el moteado en escenas de agua casi uniformes.
-- En CLAHE, el límite de contraste y el tamaño de la cuadrícula regularon el realce local.
-- El umbral fijo produjo máscaras casi uniformes en algunas escenas. La conservación de los contornos se evaluó visualmente. Para medirla harían falta máscaras de referencia.
+## Metodología y resultados
 
-## 👥 Equipo
+| Reto | Métodos | Resultado |
+| --- | --- | --- |
+| Escala de grises | Conversión ponderada con NumPy y OpenCV. Comparación de error absoluto y tiempo por imagen. | La discrepancia máxima fue de un nivel de gris por píxel. |
+| Ajuste de contraste | Ampliación lineal, estiramiento por tramos, transformación cuadrática y raíz cuadrada. | Se compararon los histogramas de 30 imágenes seleccionadas por brillo relativo o baja dispersión. La ampliación hizo visibles franjas en desierto y acentuó el moteado en agua. |
+| Ecualización | Tabla de consulta del histograma acumulado, OpenCV y cuatro configuraciones de CLAHE. | Las dos ecualizaciones globales dieron dispersiones similares. CLAHE con límite 2 y cuadrícula 8×8 moderó el aumento de dispersión en las tres clases. |
+| Binarización | Umbral manual, Otsu y CLAHE seguido de Otsu. Comparación de las máscaras y sensibilidad del umbral manual. | Otsu directo y Otsu con CLAHE tuvieron una coincidencia media de 80,3 % a 83,4 % según la clase. Los contornos se evaluaron visualmente. |
+
+## Equipo
 
 | Integrante | Aporte |
 | --- | --- |
-| [David Cruz](https://github.com/aledash3) | [Datos y conversión a escala de grises](ProyectoVisionComputador.ipynb) |
+| [David Cruz](https://github.com/aledash3) | [Preparación de datos y conversión a escala de grises](ProyectoVisionComputador.ipynb) |
 | [Andres Castro](https://github.com/andyscar0309-sketch) | [Ajuste de contraste](notebooks/contraste.ipynb) |
 | [Elvis Garcia](https://github.com/P1RULA1S) | [Ecualización global](notebooks/ecualizacion_global.ipynb) |
 | [Jose Guallasamin](https://github.com/Joscart) | [Ecualización local con CLAHE](notebooks/clahe.ipynb) |
 | [Andre Michelena](https://github.com/Andrexzx) | [Binarización](notebooks/binarizacion.ipynb) |
 
-[Historial de contribuciones del equipo en GitHub](https://github.com/aledash3/vision-satelital/graphs/contributors)
+[Historial de contribuciones en GitHub](https://github.com/aledash3/vision-satelital/graphs/contributors)
