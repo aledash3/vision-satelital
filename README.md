@@ -30,6 +30,7 @@ Proyecto del primer parcial de Visión por Computador. Compara técnicas de conv
 6. [Ejecutar el notebook](#ejecutar-el-notebook)
 7. [Conclusiones y límites](#conclusiones-y-límites)
 8. [Equipo](#equipo)
+9. [Aportes](#aportes)
 
 ---
 
@@ -177,12 +178,22 @@ uv run --locked jupyter nbconvert --to notebook --execute ProyectoVisionComputad
 
 ## Equipo
 
+- **David Alejandro Cruz Palacios** — [@aledash3](https://github.com/aledash3)
+- **Andrés Sebastián Castro Montenegro** — [@andyscar0309-sketch](https://github.com/andyscar0309-sketch)
+- **Elvis Paúl García Acevedo** — [@P1RULA1S](https://github.com/P1RULA1S)
+- **José Esteban Guallasamín Cevallos** — [@Joscart](https://github.com/Joscart)
+- **Naim Andre Michelena Andrade** — [@Andrexzx](https://github.com/Andrexzx)
+
+Trabajo del primer parcial de **Visión por Computador** en la **Universidad Politécnica Salesiana (UPS)**, Ecuador.
+
+## Aportes
+
 | Integrante | Aporte |
 | --- | --- |
-| [David Cruz](https://github.com/aledash3) | [Preparación de datos y conversión a escala de grises](ProyectoVisionComputador.ipynb) |
-| [Andres Castro](https://github.com/andyscar0309-sketch) | [Ajuste de contraste](notebooks/contraste.ipynb) |
-| [Elvis Garcia](https://github.com/P1RULA1S) | [Ecualización global](notebooks/ecualizacion_global.ipynb) |
-| [Jose Guallasamin](https://github.com/Joscart) | [Ecualización local con CLAHE](notebooks/clahe.ipynb) |
-| [Andre Michelena](https://github.com/Andrexzx) | [Binarización](notebooks/binarizacion.ipynb) |
+| David Cruz | [Preparación de datos y conversión a escala de grises](ProyectoVisionComputador.ipynb) |
+| Andrés Castro | [Ajuste de contraste](notebooks/contraste.ipynb) |
+| Elvis García | [Ecualización global](notebooks/ecualizacion_global.ipynb) |
+| José Guallasamín | [Ecualización local con CLAHE](notebooks/clahe.ipynb) |
+| Andre Michelena | [Binarización](notebooks/binarizacion.ipynb) |
 
 [Historial de contribuciones en GitHub](https://github.com/aledash3/vision-satelital/graphs/contributors)
