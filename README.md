@@ -1,6 +1,4 @@
-# Visión satelital
-
-Proyecto del primer parcial de Visión por Computador. Compara técnicas de conversión a escala de grises, ajuste de contraste, ecualización y binarización sobre 4.131 fotografías satelitales JPEG en RGB.
+# 🛰️ Visión satelital
 
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-14354C?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white)](https://opencv.org/)
@@ -10,43 +8,36 @@ Proyecto del primer parcial de Visión por Computador. Compara técnicas de conv
 
 [![Abrir el notebook en Google Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aledash3/vision-satelital/blob/main/ProyectoVisionComputador.ipynb)
 
+---
+
+## Descripción general
+
+Proyecto del primer parcial de Visión por Computador. Compara técnicas de conversión a escala de grises, ajuste de contraste, ecualización y binarización sobre 4.131 fotografías satelitales JPEG en RGB.
+
 ## Entregables
 
-| Archivo | Contenido |
-| --- | --- |
-| [Notebook integrado](ProyectoVisionComputador.ipynb) | Código, resultados guardados, figuras y conclusiones de los cuatro retos y del análisis opcional con CLAHE. |
-| [Presentación en PDF](presentacion/VisionSatelital-Presentacion.pdf) | Diapositivas de la exposición, con la metodología, los resultados y las referencias. |
-| [Presentación en PowerPoint](presentacion/VisionSatelital-Presentacion.pptx) | Diapositivas editables y notas del expositor. |
+- **[Notebook integrado](ProyectoVisionComputador.ipynb)**. Código, resultados guardados, figuras y conclusiones de los cuatro retos y del análisis opcional con CLAHE.
+- **[Presentación en PDF](presentacion/VisionSatelital-Presentacion.pdf)**. Diapositivas de la exposición, con la metodología, los resultados y las referencias.
+- **[Presentación en PowerPoint](presentacion/VisionSatelital-Presentacion.pptx)**. Diapositivas editables y notas del expositor.
 
-## Retos y resultados
+## Contenido
 
-### 1. Conversión a escala de grises
+1. [Objetivos](#objetivos)
+2. [Estructura del repositorio](#estructura-del-repositorio)
+3. [Dataset](#dataset)
+4. [Flujo de análisis](#flujo-de-análisis)
+5. [Retos y resultados](#retos-y-resultados)
+6. [Ejecutar el notebook](#ejecutar-el-notebook)
+7. [Conclusiones y límites](#conclusiones-y-límites)
+8. [Equipo](#equipo)
 
-Se comparó la conversión ponderada en NumPy con la de OpenCV, usando las mismas imágenes RGB. La diferencia máxima fue de un nivel de gris por píxel. OpenCV tardó menos en las tres clases de la ejecución publicada. Los tiempos midieron solo la conversión y varían según el equipo.
+---
 
-### 2. Ajuste de contraste
+## Objetivos
 
-Se compararon la ampliación lineal, el estiramiento por tramos, la transformación cuadrática y la raíz cuadrada. El notebook incluye los histogramas de diez imágenes de menor brillo relativo, diez de mayor brillo relativo y diez de baja dispersión.
-
-![Dos escenas con su ampliación lineal e histogramas. La del desierto revela franjas y la de agua presenta más moteado.](assets/contraste-desierto-agua.png)
-
-En `desert(43).jpg`, la desviación estándar subió de 3,12 a 19,33 y las franjas del terreno se hicieron más visibles. En `SeaLake_31.jpg`, la ampliación acentuó el moteado de una zona casi uniforme.
-
-### 3. Ecualización global y local
-
-Se comparó una tabla de consulta construida con el histograma acumulado con la ecualización global de OpenCV. Las dos implementaciones dieron valores de dispersión similares por clase. También se probaron cuatro configuraciones de CLAHE.
-
-![Escena de agua original, ecualización global y CLAHE. La ecualización global produce la mayor dispersión.](assets/ecualizacion-agua.png)
-
-En `SeaLake_1172.jpg`, la desviación estándar pasó de 1,42 a 74,35 con ecualización global y a 6,81 con CLAHE de límite 2 y cuadrícula 8×8.
-
-### 4. Binarización
-
-Se compararon el umbral manual, Otsu directo y Otsu después de CLAHE. Entre los dos métodos con Otsu, la coincidencia media fue de 80,3 % a 83,4 % según la clase. Esa cifra mide el porcentaje de píxeles iguales entre máscaras. La conservación de los contornos se evaluó visualmente.
-
-![La imagen en escala de grises y tres máscaras. Otsu con CLAHE distingue dos bandas curvas.](assets/binarizacion-agua.png)
-
-En `SeaLake_967.jpg`, Otsu directo separa la franja más brillante. Con CLAHE antes de Otsu se distingue además una segunda banda curva.
+- Medir la diferencia y el tiempo de cálculo entre la conversión ponderada a grises en NumPy y la de OpenCV.
+- Evaluar en qué escenas el ajuste de contraste y la ecualización realzan estructuras o amplifican el moteado.
+- Comparar el umbral manual y los flujos automáticos con Otsu sobre las tres clases RGB.
 
 ## Estructura del repositorio
 
@@ -87,6 +78,51 @@ Se utilizó la colección *Satellite Image Classification*. Su ficha describe im
 | Vegetación (`green_area`) | 1.500 | 64 × 64 px |
 | Agua (`water`) | 1.500 | 64 × 64 px |
 | **Total** | **4.131** | |
+
+## Flujo de análisis
+
+La conversión ponderada a grises sirve de entrada común para los experimentos de contraste, ecualización y binarización.
+
+```mermaid
+flowchart LR
+    A["Imágenes JPEG"] --> B["Filtro RGB"]
+    B --> C["Escala de grises"]
+    C --> D["Ajuste de contraste"]
+    C --> E["Ecualización global y local"]
+    C --> F["Binarización"]
+```
+
+## Retos y resultados
+
+### 1. Conversión a escala de grises
+
+Se comparó la conversión ponderada en NumPy con la de OpenCV, usando las mismas imágenes RGB. La diferencia máxima fue de un nivel de gris por píxel. OpenCV tardó menos en las tres clases de la ejecución publicada. Los tiempos midieron solo la conversión y varían según el equipo.
+
+### 2. Ajuste de contraste
+
+Se compararon la ampliación lineal, el estiramiento por tramos, la transformación cuadrática y la raíz cuadrada. El notebook incluye los histogramas de diez imágenes de menor brillo relativo, diez de mayor brillo relativo y diez de baja dispersión.
+
+![Dos escenas con su ampliación lineal e histogramas. La del desierto revela franjas y la de agua presenta más moteado.](assets/contraste-desierto-agua.png)
+
+En `desert(43).jpg`, la desviación estándar subió de 3,12 a 19,33 y las franjas del terreno se hicieron más visibles. En `SeaLake_31.jpg`, la ampliación acentuó el moteado de una zona casi uniforme.
+
+### 3. Ecualización global y local
+
+Se comparó una tabla de consulta construida con el histograma acumulado con la ecualización global de OpenCV. Las dos implementaciones dieron valores de dispersión similares por clase. También se probaron cuatro configuraciones de CLAHE.
+
+![Escena de agua original, ecualización global y CLAHE. La ecualización global produce la mayor dispersión.](assets/ecualizacion-agua.png)
+
+En `SeaLake_1172.jpg`, la desviación estándar pasó de 1,42 a 74,35 con ecualización global y a 6,81 con CLAHE de límite 2 y cuadrícula 8×8.
+
+### 4. Binarización
+
+Se compararon tres alternativas con Otsu directo como referencia. Las alternativas fueron el umbral manual, Otsu después de CLAHE y Otsu después de ecualización global. Entre los dos métodos con Otsu, la coincidencia media fue de 80,3 % a 83,4 % según la clase. Esa cifra mide el porcentaje de píxeles iguales entre máscaras. La conservación de los contornos se evaluó visualmente.
+
+![La imagen en escala de grises y cuatro máscaras. Otsu con CLAHE distingue dos bandas curvas.](assets/binarizacion-agua.png)
+
+En `SeaLake_967.jpg`, Otsu directo separa la franja más brillante. Con CLAHE antes de Otsu se distingue además una segunda banda curva. La ecualización global seguida de Otsu amplía el área blanca de 12,1 % a 48,1 % y marca intensidades más allá de esa franja.
+
+---
 
 ## Ejecutar el notebook
 
