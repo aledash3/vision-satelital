@@ -1,5 +1,6 @@
 /data/
 /satellite-image-classification.zip
+/ProyectoVisionComputador-ejecutado.ipynb
 /.venv/
 .ipynb_checkpoints/
 __pycache__/
