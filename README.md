@@ -18,11 +18,35 @@ Proyecto del primer parcial de Visión por Computador. Compara técnicas de conv
 | [Presentación en PDF](presentacion/VisionSatelital-Presentacion.pdf) | Diapositivas de la exposición, con la metodología, los resultados y las referencias. |
 | [Presentación en PowerPoint](presentacion/VisionSatelital-Presentacion.pptx) | Diapositivas editables y notas del expositor. |
 
-## Binarización en una escena de agua
+## Retos y resultados
+
+### 1. Conversión a escala de grises
+
+Se comparó la conversión ponderada en NumPy con la de OpenCV, usando las mismas imágenes RGB. La diferencia máxima fue de un nivel de gris por píxel. OpenCV tardó menos en las tres clases de la ejecución publicada. Los tiempos midieron solo la conversión y varían según el equipo.
+
+### 2. Ajuste de contraste
+
+Se compararon la ampliación lineal, el estiramiento por tramos, la transformación cuadrática y la raíz cuadrada. El notebook incluye los histogramas de diez imágenes de menor brillo relativo, diez de mayor brillo relativo y diez de baja dispersión.
+
+![Dos escenas con su ampliación lineal e histogramas. La del desierto revela franjas y la de agua presenta más moteado.](assets/contraste-desierto-agua.png)
+
+En `desert(43).jpg`, la desviación estándar subió de 3,12 a 19,33 y las franjas del terreno se hicieron más visibles. En `SeaLake_31.jpg`, la ampliación acentuó el moteado de una zona casi uniforme.
+
+### 3. Ecualización global y local
+
+Se comparó una tabla de consulta construida con el histograma acumulado con la ecualización global de OpenCV. Las dos implementaciones dieron valores de dispersión similares por clase. También se probaron cuatro configuraciones de CLAHE.
+
+![Escena de agua original, ecualización global y CLAHE. La ecualización global produce la mayor dispersión.](assets/ecualizacion-agua.png)
+
+En `SeaLake_1172.jpg`, la desviación estándar pasó de 1,42 a 74,35 con ecualización global y a 6,81 con CLAHE de límite 2 y cuadrícula 8×8.
+
+### 4. Binarización
+
+Se compararon el umbral manual, Otsu directo y Otsu después de CLAHE. Entre los dos métodos con Otsu, la coincidencia media fue de 80,3 % a 83,4 % según la clase. Esa cifra mide el porcentaje de píxeles iguales entre máscaras. La conservación de los contornos se evaluó visualmente.
 
 ![La imagen en escala de grises y tres máscaras. Otsu con CLAHE distingue dos bandas curvas.](assets/binarizacion-agua.png)
 
-En `SeaLake_967.jpg`, Otsu directo separa la franja más brillante. Con CLAHE antes de Otsu se distingue además una segunda banda curva. [Imagen del dataset de Kaggle](https://www.kaggle.com/datasets/mahmoudreda55/satellite-image-classification)
+En `SeaLake_967.jpg`, Otsu directo separa la franja más brillante. Con CLAHE antes de Otsu se distingue además una segunda banda curva.
 
 ## Estructura del repositorio
 
@@ -30,9 +54,13 @@ En `SeaLake_967.jpg`, Otsu directo separa la franja más brillante. Con CLAHE an
 vision-satelital/
 ├── ProyectoVisionComputador.ipynb
 ├── README.md
+├── pyproject.toml
+├── uv.lock
 ├── .gitignore
 ├── assets/
-│   └── binarizacion-agua.png
+│   ├── binarizacion-agua.png
+│   ├── contraste-desierto-agua.png
+│   └── ecualizacion-agua.png
 ├── notebooks/
 │   ├── contraste.ipynb
 │   ├── ecualizacion_global.ipynb
@@ -43,8 +71,8 @@ vision-satelital/
     └── VisionSatelital-Presentacion.pptx
 ```
 
-- **Raíz.** El notebook integrado es el punto de entrada para reproducir el análisis completo.
-- **`assets/`.** Figura comparativa que se muestra en el README.
+- **Raíz.** El notebook integrado reproduce el análisis completo. `pyproject.toml` declara Python y las dependencias. `uv.lock` fija sus versiones para la ejecución local.
+- **`assets/`.** Figuras de contraste, ecualización y binarización que se muestran en el README.
 - **`notebooks/`.** Aportes individuales que se usaron en la integración. Cada archivo documenta el trabajo de su autor.
 - **`presentacion/`.** Versiones PDF y editable de las diapositivas.
 - **`data/`.** Carpeta local que se crea al extraer el ZIP. El dataset y el ZIP están excluidos de Git.
@@ -60,7 +88,9 @@ Se utilizó la colección *Satellite Image Classification*. Su ficha describe im
 | Agua (`water`) | 1.500 | 64 × 64 px |
 | **Total** | **4.131** | |
 
-## Reproducir en Google Colab
+## Ejecutar el notebook
+
+### Google Colab
 
 1. Abre el notebook con el botón de Colab. Si el repositorio es privado, inicia sesión en GitHub con una cuenta que tenga acceso. También puedes descargar el `.ipynb` desde GitHub y abrirlo mediante **Subir** en Colab.
 2. Descarga el ZIP original de Kaggle y súbelo a `/content/` desde el panel **Archivos** de Colab.
@@ -72,16 +102,29 @@ Se utilizó la colección *Satellite Image Classification*. Su ficha describe im
 
 4. Ejecuta las celdas del notebook de arriba abajo. La primera celda valida el inventario RGB. Si extraes el ZIP en otra ubicación, ajusta `RUTA_DATASET` para que apunte a la carpeta `data/`.
 
-El notebook utiliza NumPy, OpenCV, Pillow y Matplotlib. La validación local se realizó con Python 3.12 y OpenCV 4.12. Los tiempos de cómputo varían según el entorno de ejecución.
+### Entorno local con uv
 
-## Metodología y resultados
+1. Instala `uv`. [Guía de instalación de uv](https://docs.astral.sh/uv/getting-started/installation/)
+2. Descarga el ZIP original desde Kaggle y extráelo en la raíz del repositorio. Al terminar, `data/` debe quedar junto a `ProyectoVisionComputador.ipynb`.
+3. Desde la raíz del repositorio, crea el entorno con Python 3.12 y las versiones de `uv.lock`.
 
-| Reto | Métodos | Resultado |
-| --- | --- | --- |
-| Escala de grises | Conversión ponderada con NumPy y OpenCV. Comparación de error absoluto y tiempo por imagen. | La discrepancia máxima fue de un nivel de gris por píxel. |
-| Ajuste de contraste | Ampliación lineal, estiramiento por tramos, transformación cuadrática y raíz cuadrada. | Se compararon los histogramas de 30 imágenes seleccionadas por brillo relativo o baja dispersión. La ampliación hizo visibles franjas en desierto y acentuó el moteado en agua. |
-| Ecualización | Tabla de consulta del histograma acumulado, OpenCV y cuatro configuraciones de CLAHE. | Las dos ecualizaciones globales dieron dispersiones similares. CLAHE con límite 2 y cuadrícula 8×8 moderó el aumento de dispersión en las tres clases. |
-| Binarización | Umbral manual, Otsu y CLAHE seguido de Otsu. Comparación de las máscaras y sensibilidad del umbral manual. | Otsu directo y Otsu con CLAHE tuvieron una coincidencia media de 80,3 % a 83,4 % según la clase. Los contornos se evaluaron visualmente. |
+   ```shell
+   uv sync --locked
+   ```
+
+4. Elige cómo ejecutar el notebook.
+
+**JupyterLab.** Abre el archivo y ejecuta todas las celdas desde el menú **Run**.
+
+```shell
+uv run --locked jupyter lab ProyectoVisionComputador.ipynb
+```
+
+**Terminal.** Ejecuta todas las celdas con el kernel de Python y guarda una copia con las salidas. La copia generada está excluida de Git.
+
+```shell
+uv run --locked jupyter nbconvert --to notebook --execute ProyectoVisionComputador.ipynb --output ProyectoVisionComputador-ejecutado.ipynb
+```
 
 ## Equipo
 
