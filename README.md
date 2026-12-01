@@ -2,6 +2,12 @@
 
 Proyecto del primer parcial de Visión por Computador. Compara técnicas de conversión a escala de grises, ajuste de contraste, ecualización y binarización sobre 4.131 fotografías satelitales JPEG en RGB.
 
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-14354C?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white)](https://opencv.org/)
+[![NumPy](https://img.shields.io/badge/NumPy-777BB4?style=for-the-badge&logo=numpy&logoColor=white)](https://numpy.org/)
+[![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=for-the-badge)](https://matplotlib.org/)
+[![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white)](https://jupyter.org/)
+
 [![Abrir el notebook en Google Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aledash3/vision-satelital/blob/main/ProyectoVisionComputador.ipynb)
 
 ## Entregables
@@ -12,6 +18,12 @@ Proyecto del primer parcial de Visión por Computador. Compara técnicas de conv
 | [Presentación en PDF](presentacion/VisionSatelital-Presentacion.pdf) | Diapositivas de la exposición, con la metodología, los resultados y las referencias. |
 | [Presentación en PowerPoint](presentacion/VisionSatelital-Presentacion.pptx) | Diapositivas editables y notas del expositor. |
 
+## Binarización en una escena de agua
+
+![La imagen en escala de grises y tres máscaras. Otsu con CLAHE distingue dos bandas curvas.](assets/binarizacion-agua.png)
+
+En `SeaLake_967.jpg`, Otsu directo separa la franja más brillante. Con CLAHE antes de Otsu se distingue además una segunda banda curva. [Imagen del dataset de Kaggle](https://www.kaggle.com/datasets/mahmoudreda55/satellite-image-classification)
+
 ## Estructura del repositorio
 
 ```text
@@ -19,6 +31,8 @@ vision-satelital/
 ├── ProyectoVisionComputador.ipynb
 ├── README.md
 ├── .gitignore
+├── assets/
+│   └── binarizacion-agua.png
 ├── notebooks/
 │   ├── contraste.ipynb
 │   ├── ecualizacion_global.ipynb
@@ -30,6 +44,7 @@ vision-satelital/
 ```
 
 - **Raíz.** El notebook integrado es el punto de entrada para reproducir el análisis completo.
+- **`assets/`.** Figura comparativa que se muestra en el README.
 - **`notebooks/`.** Aportes individuales que se usaron en la integración. Cada archivo documenta el trabajo de su autor.
 - **`presentacion/`.** Versiones PDF y editable de las diapositivas.
 - **`data/`.** Carpeta local que se crea al extraer el ZIP. El dataset y el ZIP están excluidos de Git.
