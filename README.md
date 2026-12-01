@@ -2,8 +2,6 @@
 
 Proyecto del primer parcial de Visión por Computador. Compara técnicas de conversión a escala de grises, ajuste de contraste, ecualización y binarización sobre 4.131 fotografías satelitales JPEG en RGB.
 
-**Pregunta del proyecto.** ¿En qué escenas el realce de contraste permite distinguir estructuras y en cuáles amplifica el moteado?
-
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-14354C?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white)](https://opencv.org/)
 [![NumPy](https://img.shields.io/badge/NumPy-777BB4?style=for-the-badge&logo=numpy&logoColor=white)](https://numpy.org/)
