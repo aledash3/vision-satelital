@@ -2,6 +2,8 @@
 
 Proyecto del primer parcial de Visión por Computador. Compara técnicas de conversión a escala de grises, ajuste de contraste, ecualización y binarización sobre 4.131 fotografías satelitales JPEG en RGB.
 
+**Pregunta del proyecto.** ¿En qué escenas el realce de contraste permite distinguir estructuras y en cuáles amplifica el moteado?
+
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-14354C?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white)](https://opencv.org/)
 [![NumPy](https://img.shields.io/badge/NumPy-777BB4?style=for-the-badge&logo=numpy&logoColor=white)](https://numpy.org/)
@@ -105,14 +107,21 @@ Se utilizó la colección *Satellite Image Classification*. Su ficha describe im
 ### Entorno local con uv
 
 1. Instala `uv`. [Guía de instalación de uv](https://docs.astral.sh/uv/getting-started/installation/)
-2. Descarga el ZIP original desde Kaggle y extráelo en la raíz del repositorio. Al terminar, `data/` debe quedar junto a `ProyectoVisionComputador.ipynb`.
-3. Desde la raíz del repositorio, crea el entorno con Python 3.12 y las versiones de `uv.lock`.
+2. Clona el repositorio y entra en su carpeta.
+
+   ```shell
+   git clone https://github.com/aledash3/vision-satelital.git
+   cd vision-satelital
+   ```
+
+3. Descarga el ZIP original desde Kaggle y extráelo en la raíz del repositorio. Al terminar, `data/` debe quedar junto a `ProyectoVisionComputador.ipynb`.
+4. Desde la raíz del repositorio, crea el entorno con Python 3.12 y las versiones de `uv.lock`.
 
    ```shell
    uv sync --locked
    ```
 
-4. Elige cómo ejecutar el notebook.
+5. Elige cómo ejecutar el notebook.
 
 **JupyterLab.** Abre el archivo y ejecuta todas las celdas desde el menú **Run**.
 
@@ -120,11 +129,17 @@ Se utilizó la colección *Satellite Image Classification*. Su ficha describe im
 uv run --locked jupyter lab ProyectoVisionComputador.ipynb
 ```
 
-**Terminal.** Ejecuta todas las celdas con el kernel de Python y guarda una copia con las salidas. La copia generada está excluida de Git.
+**Terminal.** Ejecuta todas las celdas con el kernel de Python. El comando guarda tablas y figuras en `ProyectoVisionComputador-ejecutado.ipynb`, un archivo excluido de Git.
 
 ```shell
 uv run --locked jupyter nbconvert --to notebook --execute ProyectoVisionComputador.ipynb --output ProyectoVisionComputador-ejecutado.ipynb
 ```
+
+## Conclusiones y límites
+
+- La ampliación lineal hizo más visibles las franjas del desierto y acentuó el moteado en una escena de agua casi uniforme.
+- CLAHE con límite 2 y cuadrícula 8×8 produjo un aumento medio de dispersión menor que la ecualización global en las tres clases.
+- La comparación de máscaras mostró cómo cambia la binarización con cada método. Para determinar cuál conserva mejor los contornos reales se necesitan máscaras de referencia.
 
 ## Equipo
 
