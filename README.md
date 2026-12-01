@@ -18,6 +18,12 @@ Proyecto del primer parcial de Visión por Computador. Compara técnicas de conv
 | [Presentación en PDF](presentacion/VisionSatelital-Presentacion.pdf) | Diapositivas de la exposición, con la metodología, los resultados y las referencias. |
 | [Presentación en PowerPoint](presentacion/VisionSatelital-Presentacion.pptx) | Diapositivas editables y notas del expositor. |
 
+## Binarización en una escena de agua
+
+![La imagen en escala de grises y tres máscaras. Otsu con CLAHE distingue dos bandas curvas.](assets/binarizacion-agua.png)
+
+En `SeaLake_967.jpg`, Otsu directo separa la franja más brillante. Con CLAHE antes de Otsu se distingue además una segunda banda curva. [Imagen del dataset de Kaggle](https://www.kaggle.com/datasets/mahmoudreda55/satellite-image-classification)
+
 ## Estructura del repositorio
 
 ```text
@@ -25,6 +31,8 @@ vision-satelital/
 ├── ProyectoVisionComputador.ipynb
 ├── README.md
 ├── .gitignore
+├── assets/
+│   └── binarizacion-agua.png
 ├── notebooks/
 │   ├── contraste.ipynb
 │   ├── ecualizacion_global.ipynb
@@ -36,6 +44,7 @@ vision-satelital/
 ```
 
 - **Raíz.** El notebook integrado es el punto de entrada para reproducir el análisis completo.
+- **`assets/`.** Figura comparativa que se muestra en el README.
 - **`notebooks/`.** Aportes individuales que se usaron en la integración. Cada archivo documenta el trabajo de su autor.
 - **`presentacion/`.** Versiones PDF y editable de las diapositivas.
 - **`data/`.** Carpeta local que se crea al extraer el ZIP. El dataset y el ZIP están excluidos de Git.
